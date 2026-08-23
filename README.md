@@ -8,7 +8,7 @@ Turn TryHackMe browser activity and terminal commands into structured, Obsidian-
 
 <p>
   <img alt="Development preview" src="https://img.shields.io/badge/status-development_preview-F59E0B?style=for-the-badge">
-  <img alt="Version 0.6.0" src="https://img.shields.io/badge/version-0.6.0-7C3AED?style=for-the-badge">
+  <img alt="Version 0.6.1" src="https://img.shields.io/badge/version-0.6.1-7C3AED?style=for-the-badge">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
 </p>
 

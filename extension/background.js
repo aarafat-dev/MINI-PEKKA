@@ -3,6 +3,13 @@ const DEFAULTS = {
   token: ""
 };
 
+browser.action.setIcon({
+  path: {
+    16: "icons/mini-pekka-v2-16.png",
+    32: "icons/mini-pekka-v2-32.png"
+  }
+}).catch((error) => console.error("MINI-PEKKA could not refresh its toolbar icon:", error));
+
 async function settings() {
   return { ...DEFAULTS, ...(await browser.storage.local.get(DEFAULTS)) };
 }

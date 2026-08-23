@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import struct
 import unittest
 
 
@@ -11,9 +12,16 @@ class ExtensionAssetTests(unittest.TestCase):
         manifest = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_version"], 3)
         self.assertEqual(manifest["name"], "MINI-PEKKA")
+        self.assertEqual(manifest["version"], "0.6.1")
         self.assertEqual(manifest["action"]["default_title"], "MINI-PEKKA")
         self.assertEqual(manifest["browser_specific_settings"]["gecko"]["id"], "mini-pekka@local")
+        for size, relative_path in manifest["icons"].items():
+            icon = (ROOT / "extension" / relative_path).read_bytes()
+            self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", icon[16:24]), (int(size), int(size)))
         self.assertIn("background.js", manifest["background"]["scripts"])
+        background = (ROOT / "extension" / "background.js").read_text(encoding="utf-8")
+        self.assertIn("browser.action.setIcon", background)
         css = (ROOT / "extension" / "popup.css").read_text(encoding="utf-8")
         self.assertIn("[hidden] { display: none !important; }", css)
         self.assertIn("#1d4ed8", css)
