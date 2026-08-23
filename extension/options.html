@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINI-PEKKA settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main style="max-width: 640px; margin: 40px auto;">
+    <p class="eyebrow">Firefox connection</p>
+    <h1>MINI-PEKKA settings</h1>
+    <p class="status">The token authenticates Firefox to the loopback-only companion. Generate it with <code>mini-pekka token</code>.</p>
+    <section>
+      <label for="server-url">Companion URL</label>
+      <input id="server-url" value="http://127.0.0.1:8765">
+      <label for="token">Extension token</label>
+      <input id="token" type="password" autocomplete="off">
+      <button id="save" class="primary">Save and test connection</button>
+      <p id="result" class="status" hidden></p>
+    </section>
+
+    <hr>
+    <p class="eyebrow">Zero-cost AI</p>
+    <h2>MINI-PEKKA on Cloudflare Workers AI</h2>
+    <p class="status">Uses the Cloudflare Free plan. Follow the <a href="https://developers.cloudflare.com/workers-ai/get-started/rest-api/" target="_blank" rel="noreferrer">Workers AI REST API setup</a> to copy your Account ID and create a token. <strong>Workers AI Read</strong> is sufficient for note generation. The token is stored only by your local companion.</p>
+    <section>
+      <label for="cloudflare-account">Cloudflare account ID</label>
+      <input id="cloudflare-account" autocomplete="off" placeholder="32-character account ID">
+      <label for="cloudflare-token">Workers AI API token</label>
+      <input id="cloudflare-token" type="password" autocomplete="new-password" placeholder="Leave blank to keep the saved token">
+      <p class="hint">Model: <code>@cf/openai/gpt-oss-20b</code></p>
+      <button id="save-ai" class="primary">Save free AI configuration</button>
+      <p id="ai-result" class="status" hidden></p>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

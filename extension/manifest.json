@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "MINI-PEKKA",
+  "version": "0.6.0",
+  "description": "Capture TryHackMe learning evidence and send it to a private loopback note companion.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "downloads",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://tryhackme.com/*",
+    "https://*.tryhackme.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MINI-PEKKA",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tryhackme.com/*",
+        "https://*.tryhackme.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mini-pekka@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

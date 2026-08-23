@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINI-PEKKA</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Local companion</p>
+        <h1>MINI-PEKKA</h1>
+      </div>
+      <button id="settings" class="icon" title="Settings" aria-label="Open settings">⚙</button>
+    </header>
+
+    <p id="status" class="status">Checking companion…</p>
+
+    <section id="start-panel" hidden>
+      <label for="room-title">Room title</label>
+      <input id="room-title" autocomplete="off">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option>Unknown</option>
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+      </select>
+      <button id="start" class="primary">Start session</button>
+    </section>
+
+    <section id="session-panel" hidden>
+      <div class="session-line">
+        <div>
+          <p class="eyebrow">Active session</p>
+          <h2 id="active-title"></h2>
+        </div>
+        <span id="event-count" class="badge"></span>
+      </div>
+
+      <div class="terminal-card">
+        <div class="session-line">
+          <div>
+            <p class="eyebrow">Terminal capture</p>
+            <p class="hint">Pair one Bash terminal with this room.</p>
+          </div>
+          <button id="pair-terminal">Pair terminal</button>
+        </div>
+        <div id="pairing-panel" hidden>
+          <p class="hint">Code expires in 10 minutes. From the project folder run:</p>
+          <code id="pairing-command"></code>
+        </div>
+      </div>
+
+      <label for="event-kind">Capture as</label>
+      <select id="event-kind">
+        <option value="finding">Finding</option>
+        <option value="observation">Observation</option>
+        <option value="highlight">Highlight / reference</option>
+        <option value="objective">Objective / room goal</option>
+        <option value="lesson">Lesson</option>
+        <option value="question">Question</option>
+        <option value="task">Task</option>
+      </select>
+      <p id="event-kind-help" class="hint">Finding: what the captured evidence revealed.</p>
+      <label for="task">Task or phase <span>(optional)</span></label>
+      <input id="task" placeholder="Enumeration">
+      <label for="event-text">Note or selected text</label>
+      <textarea id="event-text" rows="5" placeholder="What mattered, and why?"></textarea>
+      <div class="row">
+        <button id="selection">Use selection</button>
+        <button id="save" class="primary">Save event</button>
+      </div>
+
+      <div class="events-card">
+        <div class="session-line">
+          <div>
+            <p class="eyebrow">Captured events</p>
+            <p class="hint">Review evidence before generating the note.</p>
+          </div>
+          <button id="refresh-events" class="compact">Refresh</button>
+        </div>
+        <div id="event-list" class="event-list"></div>
+      </div>
+
+      <hr>
+      <label for="generation-mode">Generate with</label>
+      <select id="generation-mode">
+        <option value="template">Local template</option>
+        <option value="ai_summary">MINI-PEKKA summary (safer)</option>
+        <option value="ai_full">Full MINI-PEKKA draft</option>
+      </select>
+      <p id="ai-readiness" class="hint"></p>
+      <label class="check">
+        <input id="restore-private" type="checkbox">
+        Restore private values locally
+      </label>
+      <div class="row">
+        <button id="finish">Finish</button>
+        <button id="generate" class="primary">Generate note</button>
+      </div>
+      <button id="new-session" hidden>Start another room</button>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
