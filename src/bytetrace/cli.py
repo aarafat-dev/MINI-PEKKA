@@ -22,7 +22,7 @@ from .training import create_pair, export_jsonl
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="mini-pekka",
+        prog="bytetrace",
         description="Capture TryHackMe work locally and generate evidence-grounded Obsidian notes.",
     )
     parser.add_argument("--data-dir", type=Path, help="local application data directory")
@@ -86,7 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("token", help="print the Firefox extension token")
 
-    configure_ai = commands.add_parser("configure-ai", help="configure a zero-cost MINI-PEKKA provider")
+    configure_ai = commands.add_parser("configure-ai", help="configure a zero-cost ByteTrace provider")
     configure_ai.add_argument("account_id", help="Cloudflare account ID")
     configure_ai.add_argument("--model", default=CLOUDFLARE_MODEL)
     commands.add_parser("ai-status", help="show AI configuration without revealing its token")
@@ -155,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
                     for decision in result.classifications:
                         if decision["applied"]:
                             print(
-                                f"MINI-PEKKA: {decision['from_kind']} -> {decision['to_kind']} "
+                                f"ByteTrace: {decision['from_kind']} -> {decision['to_kind']} "
                                 f"({decision['confidence']:.0%}): {decision['reason']}",
                                 file=sys.stderr,
                             )
@@ -210,16 +210,16 @@ def main(argv: list[str] | None = None) -> int:
                 token = getpass.getpass("Cloudflare Workers AI API token (input hidden): ").strip()
             config = ModelConfig.cloudflare(args.account_id, token, args.model)
             repository.save_ai_config(config.to_storage())
-            print(f"Configured MINI-PEKKA with {config.model} on the Cloudflare Free plan.")
+            print(f"Configured ByteTrace with {config.model} on the Cloudflare Free plan.")
             return 0
 
         if args.command_name == "ai-status":
             try:
                 config = ModelConfig.from_environment(repository.read_ai_config())
             except ValueError:
-                print("MINI-PEKKA AI is not configured.")
+                print("ByteTrace AI is not configured.")
                 return 1
-            print(f"MINI-PEKKA AI: {config.provider} / {config.model}")
+            print(f"ByteTrace AI: {config.provider} / {config.model}")
             return 0
     except (OSError, UnicodeError, ValueError, KeyError, RuntimeError) as exc:
         parser.error(str(exc))

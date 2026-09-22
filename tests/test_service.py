@@ -8,11 +8,11 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from mini_pekka.service import ApiHandler
-from mini_pekka.ai import ModelResult
-from mini_pekka.pairing import PairingRegistry
-from mini_pekka.privacy import PlaceholderMap
-from mini_pekka.storage import AppPaths, Repository
+from bytetrace.service import ApiHandler
+from bytetrace.ai import ModelResult
+from bytetrace.pairing import PairingRegistry
+from bytetrace.privacy import PlaceholderMap
+from bytetrace.storage import AppPaths, Repository
 
 
 class ServiceTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class ServiceTests(unittest.TestCase):
             data=encoded,
             headers={
                 "Content-Type": "application/json",
-                "X-Mini-Pekka-Token": "test-token",
+                "X-ByteTrace-Token": "test-token",
                 "Origin": "moz-extension://unit-test",
             },
         )
@@ -109,7 +109,7 @@ class ServiceTests(unittest.TestCase):
             }).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
-                "X-Mini-Pekka-Agent": claimed["agent_token"],
+                "X-ByteTrace-Agent": claimed["agent_token"],
             },
         )
         with urlopen(agent_request, timeout=3) as response:
@@ -124,7 +124,7 @@ class ServiceTests(unittest.TestCase):
             data=json.dumps({"output": "22/tcp open ssh at 10.20.30.40\n"}).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
-                "X-Mini-Pekka-Agent": claimed["agent_token"],
+                "X-ByteTrace-Agent": claimed["agent_token"],
             },
         )
         with urlopen(output_request, timeout=3) as response:
@@ -233,7 +233,7 @@ class ServiceTests(unittest.TestCase):
             model="mock-full",
             classifications=(decision,),
         )
-        with patch("mini_pekka.service.RemoteModelClient") as client:
+        with patch("bytetrace.service.RemoteModelClient") as client:
             client.return_value.generate_full.return_value = fake_result
             status, generated = self.request(
                 f"/v1/sessions/{session_id}/generate",

@@ -6,11 +6,11 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from mini_pekka.ai import CLOUDFLARE_MODEL, ModelConfig, RemoteModelClient, build_messages
-from mini_pekka.models import Event, Session
-from mini_pekka.privacy import PlaceholderMap
-from mini_pekka.storage import AppPaths, Repository
-from mini_pekka.training import create_pair, export_jsonl
+from bytetrace.ai import CLOUDFLARE_MODEL, ModelConfig, RemoteModelClient, build_messages
+from bytetrace.models import Event, Session
+from bytetrace.privacy import PlaceholderMap
+from bytetrace.storage import AppPaths, Repository
+from bytetrace.training import create_pair, export_jsonl
 
 
 class TrainingAndAiTests(unittest.TestCase):

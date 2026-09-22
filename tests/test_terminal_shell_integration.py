@@ -10,9 +10,9 @@ import time
 from types import SimpleNamespace
 import unittest
 
-from mini_pekka.pairing import PairingRegistry
-from mini_pekka.service import ApiHandler
-from mini_pekka.storage import AppPaths, Repository
+from bytetrace.pairing import PairingRegistry
+from bytetrace.service import ApiHandler
+from bytetrace.storage import AppPaths, Repository
 
 
 class TerminalShellIntegrationTests(unittest.TestCase):
@@ -46,7 +46,7 @@ class TerminalShellIntegrationTests(unittest.TestCase):
                 command = [
                     sys.executable,
                     "-m",
-                    "mini_pekka",
+                    "bytetrace",
                     "--data-dir",
                     str(root / "agent-data"),
                     "terminal",
@@ -65,14 +65,14 @@ class TerminalShellIntegrationTests(unittest.TestCase):
                 time.sleep(0.4)
                 assert process.stdin is not None
                 for line in (
-                    "mini-pekka-task Enumeration",
+                    "bytetrace-task Enumeration",
                     "echo captured-command",
                     f"printf '22/tcp open ssh\\n' > {shlex.quote(str(selected_output))}",
-                    f"mini-pekka-output {shlex.quote(str(selected_output))}",
+                    f"bytetrace-output {shlex.quote(str(selected_output))}",
                     " echo private-command",
-                    "mini-pekka-pause",
+                    "bytetrace-pause",
                     "echo paused-command",
-                    "mini-pekka-resume",
+                    "bytetrace-resume",
                     "false",
                     "exit",
                 ):
@@ -100,7 +100,7 @@ class TerminalShellIntegrationTests(unittest.TestCase):
             self.assertIn("false", commands)
             self.assertNotIn("echo private-command", commands)
             self.assertNotIn("echo paused-command", commands)
-            self.assertTrue(all(not command.startswith("mini-pekka-") for command in commands))
+            self.assertTrue(all(not command.startswith("bytetrace-") for command in commands))
             captured = next(event for event in recorded if event.text == "echo captured-command")
             failed = next(event for event in recorded if event.text == "false")
             output_command = next(event for event in recorded if event.text.startswith("printf '22/tcp"))

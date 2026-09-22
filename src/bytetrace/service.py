@@ -52,7 +52,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.wfile.write(encoded)
 
     def _authorized(self) -> bool:
-        return self.headers.get("X-Mini-Pekka-Token", "") == self.extension_token
+        return self.headers.get("X-ByteTrace-Token", "") == self.extension_token
 
     def _model_config(self) -> ModelConfig:
         return ModelConfig.from_environment(self.repository.read_ai_config())
@@ -131,7 +131,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.send_response(204 if origin else 403)
         if origin:
             self.send_header("Access-Control-Allow-Origin", origin)
-            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Mini-Pekka-Token")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-ByteTrace-Token")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
             self.send_header("Vary", "Origin")
         self.end_headers()
@@ -139,7 +139,7 @@ class ApiHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         if path == "/health":
-            self._send_json(200, {"ok": True, "service": "mini-pekka"})
+            self._send_json(200, {"ok": True, "service": "bytetrace"})
             return
         parts = [part for part in path.split("/") if part]
         if len(parts) == 3 and parts[:2] == ["v1", "downloads"]:
@@ -180,7 +180,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                 return
 
             if parts == ["v1", "agent", "events"]:
-                token = self.headers.get("X-Mini-Pekka-Agent", "")
+                token = self.headers.get("X-ByteTrace-Agent", "")
                 connection = self.pairings.resolve(token)
                 if not connection:
                     self._send_json(401, {"error": "terminal agent token is missing, invalid, or expired"})
@@ -208,7 +208,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                 return
 
             if len(parts) == 5 and parts[:3] == ["v1", "agent", "events"] and parts[4] == "output":
-                token = self.headers.get("X-Mini-Pekka-Agent", "")
+                token = self.headers.get("X-ByteTrace-Agent", "")
                 connection = self.pairings.resolve(token)
                 if not connection:
                     self._send_json(401, {"error": "terminal agent token is missing, invalid, or expired"})
@@ -403,7 +403,7 @@ def serve(repository: Repository, host: str = "127.0.0.1", port: int = 8765) -> 
         },
     )
     server = ThreadingHTTPServer((host, port), handler)
-    print(f"MINI-PEKKA companion listening on http://{host}:{port}")
+    print(f"ByteTrace companion listening on http://{host}:{port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

@@ -23,7 +23,7 @@ async function api(path, options = {}) {
     method: options.method || "GET",
     headers: {
       "Content-Type": "application/json",
-      "X-Mini-Pekka-Token": settings.token
+      "X-ByteTrace-Token": settings.token
     },
     body: options.body ? JSON.stringify(options.body) : undefined
   });
@@ -165,7 +165,7 @@ async function currentPage() {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   if (!tab) return;
   try {
-    pageContext = await browser.tabs.sendMessage(tab.id, { type: "MINI_PEKKA_PAGE_CONTEXT" });
+    pageContext = await browser.tabs.sendMessage(tab.id, { type: "BYTETRACE_PAGE_CONTEXT" });
   } catch {
     pageContext = { title: tab.title || "TryHackMe Room", url: tab.url || "", selection: "", taskHeadings: [] };
   }
@@ -231,7 +231,7 @@ element("#pair-terminal").addEventListener("click", async () => {
       method: "POST",
       body: { session_id: activeSession.id }
     });
-    element("#pairing-command").textContent = `./mini-pekka-terminal ${payload.code}`;
+    element("#pairing-command").textContent = `./bytetrace-terminal ${payload.code}`;
     element("#pairing-panel").hidden = false;
     showStatus("Pairing code created. Run the displayed command in a terminal.", "success");
   } catch (error) {
@@ -315,7 +315,7 @@ element("#generate").addEventListener("click", async () => {
           `${item.from_kind} → ${item.to_kind} (${Math.round(item.confidence * 100)}%)\n${item.reason}`
         ).join("\n\n");
         const accepted = window.confirm(
-          `MINI-PEKKA proposes ${changes.length} classification change(s):\n\n${details}\n\nAccept all and download?`
+          `ByteTrace proposes ${changes.length} classification change(s):\n\n${details}\n\nAccept all and download?`
         );
         if (!accepted) {
           showStatus("Full draft cancelled. Adjust classifications in Captured events, then regenerate.");
@@ -337,8 +337,8 @@ element("#generate").addEventListener("click", async () => {
     const filename = `${activeSession.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "room"}.md`;
     await browser.downloads.download({ url: payload.download_url, filename, saveAs: true });
     const label = mode === "ai_full"
-      ? "Full MINI-PEKKA Draft"
-      : mode === "ai_summary" ? "MINI-PEKKA Summary" : "the local template";
+      ? "Full ByteTrace Draft"
+      : mode === "ai_summary" ? "ByteTrace Summary" : "the local template";
     showStatus(`Generated with ${label}.`, "success");
   } catch (error) {
     showStatus(error.message, "error");

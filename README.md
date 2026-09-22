@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 MINI-PEKKA
+# 🧠 ByteTrace
 
 ### Capture once. Review clearly. Keep the evidence.
 
@@ -8,7 +8,7 @@ Turn TryHackMe browser activity and terminal commands into structured, Obsidian-
 
 <p>
   <img alt="Development preview" src="https://img.shields.io/badge/status-development_preview-F59E0B?style=for-the-badge">
-  <img alt="Version 0.6.1" src="https://img.shields.io/badge/version-0.6.1-7C3AED?style=for-the-badge">
+  <img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-7C3AED?style=for-the-badge">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
 </p>
 
@@ -20,12 +20,12 @@ Turn TryHackMe browser activity and terminal commands into structured, Obsidian-
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square">
 </p>
 
-[Features](#-features) · [How it works](#-how-it-works) · [Quick start](#-quick-start) · [AI layer](#-mini-pekka-ai) · [Security](#-privacy-and-security) · [Roadmap](#-roadmap)
+[Features](#-features) · [How it works](#-how-it-works) · [Quick start](#-quick-start) · [AI layer](#-bytetrace-ai) · [Security](#-privacy-and-security) · [Roadmap](#-roadmap)
 
 </div>
 
 > [!IMPORTANT]
-> MINI-PEKKA is a development preview. Always review generated notes before publishing or treating them as authoritative.
+> ByteTrace is a development preview. Always review generated notes before publishing or treating them as authoritative.
 
 ## ✨ Features
 
@@ -33,7 +33,7 @@ Turn TryHackMe browser activity and terminal commands into structured, Obsidian-
 | --- | --- | --- |
 | 🌐 | **Firefox capture** | Captures room metadata, task headings, selected text, findings, lessons, and objectives. |
 | ⌨️ | **Terminal link** | Pairs a local Bash session and records commands, working directories, exit codes, phases, and optional output. |
-| 🧠 | **MINI-PEKKA AI** | Reorganizes the complete sanitized draft, proposes better classifications, and produces a polished final note. |
+| 🧠 | **ByteTrace AI** | Reorganizes the complete sanitized draft, proposes better classifications, and produces a polished final note. |
 | 🔐 | **Local-first privacy** | Keeps raw evidence and secret-placeholder mappings on your machine; only sanitized content can reach the AI provider. |
 | 📝 | **Obsidian-ready notes** | Generates Markdown with frontmatter, callouts, code blocks, task sections, and graph links. |
 | 🧪 | **Future training path** | Exports only user-approved examples for later evaluation or LoRA fine-tuning. |
@@ -44,7 +44,7 @@ Turn TryHackMe browser activity and terminal commands into structured, Obsidian-
 | --- | :---: | --- |
 | **Template** | No | Fast, deterministic notes with no external AI request. |
 | **AI Summary** | Yes | Keeps the deterministic structure and adds an AI-written summary. |
-| **Full Draft** | Yes | Lets MINI-PEKKA inspect the entire sanitized Markdown draft and reorganize it into a final note. |
+| **Full Draft** | Yes | Lets ByteTrace inspect the entire sanitized Markdown draft and reorganize it into a final note. |
 
 ## 🧭 How it works
 
@@ -67,7 +67,7 @@ flowchart LR
     end
 
     subgraph OPTIONAL["☁️ Optional hosted inference"]
-        AI["🧠 MINI-PEKKA AI"]
+        AI["🧠 ByteTrace AI"]
     end
 
     RED -- "sanitized draft" --> AI
@@ -84,7 +84,7 @@ flowchart LR
     class OUT output;
 ```
 
-MINI-PEKKA never receives the local secret-placeholder map. Its returned plan is validated before rendering, and the Firefox extension asks for confirmation before classifications are saved or the note is downloaded.
+ByteTrace never receives the local secret-placeholder map. Its returned plan is validated before rendering, and the Firefox extension asks for confirmation before classifications are saved or the note is downloaded.
 
 ## 🚀 Quick start
 
@@ -99,13 +99,13 @@ MINI-PEKKA never receives the local secret-placeholder map. Its returned plan is
 After cloning the repository, enter the project directory:
 
 ```bash
-cd mini-pekka
+cd bytetrace
 ```
 
 ### 1. Start the local companion
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data serve
+PYTHONPATH=src python3 -m bytetrace --data-dir .data serve
 ```
 
 The companion listens on `127.0.0.1:8765` by default. Leave this terminal running while you use the extension.
@@ -115,7 +115,7 @@ The companion listens on `127.0.0.1:8765` by default. Leave this terminal runnin
 In a second terminal:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data token
+PYTHONPATH=src python3 -m bytetrace --data-dir .data token
 ```
 
 Copy the token.
@@ -140,7 +140,7 @@ Copy the token.
 3. Capture selected context, findings, objectives, and lessons as you work.
 4. Optionally pair a terminal using the instructions below.
 5. Choose **Template**, **AI Summary**, or **Full Draft**.
-6. Review MINI-PEKKA's proposed changes.
+6. Review ByteTrace's proposed changes.
 7. Confirm and download the Markdown note.
 
 ## ⌨️ Pair a local terminal
@@ -148,17 +148,17 @@ Copy the token.
 With the companion still running, select **Pair terminal** in the extension. It displays a command containing a short-lived pairing code, similar to:
 
 ```bash
-./mini-pekka-terminal ABCD-1234
+./bytetrace-terminal ABCD-1234
 ```
 
 Run the displayed command from a new terminal. The wrapper loads a Bash integration that sends command events to the active browser session.
 
 | Command | Purpose |
 | --- | --- |
-| `mini-pekka-task Enumeration` | Change the phase assigned to later commands. |
-| `mini-pekka-output FILE` | Attach selected output to the preceding command. |
-| `mini-pekka-pause` | Pause terminal event capture. |
-| `mini-pekka-resume` | Resume terminal event capture. |
+| `bytetrace-task Enumeration` | Change the phase assigned to later commands. |
+| `bytetrace-output FILE` | Attach selected output to the preceding command. |
+| `bytetrace-pause` | Pause terminal event capture. |
+| `bytetrace-resume` | Resume terminal event capture. |
 | ` exit` | A leading space keeps a sensitive command private and unrecorded. |
 | `exit` | Leave the paired shell. |
 
@@ -171,9 +171,9 @@ Command text, working directory, exit status, and phase are recorded. Output is 
 
 The current wrapper targets a local Bash terminal. Kali Linux and a TryHackMe AttackBox can use the same event protocol, but portable remote bundles are still on the roadmap. Never expose the local companion directly to the public internet.
 
-## 🧠 MINI-PEKKA AI
+## 🧠 ByteTrace AI
 
-MINI-PEKKA is the AI layer responsible for understanding the whole sanitized draft—not just one captured field. In **Full Draft** mode it can:
+ByteTrace is the AI layer responsible for understanding the whole sanitized draft—not just one captured field. In **Full Draft** mode it can:
 
 - separate the real room objective from explanatory context;
 - group evidence under appropriate tasks and phases;
@@ -207,7 +207,7 @@ Useful official references:
 <summary><strong>Configure Cloudflare from the CLI</strong></summary>
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka \
+PYTHONPATH=src python3 -m bytetrace \
   --data-dir .data \
   configure-ai YOUR_ACCOUNT_ID
 ```
@@ -217,7 +217,7 @@ The command asks for the Workers AI API token using a hidden prompt.
 Check the stored configuration without revealing the token:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data ai-status
+PYTHONPATH=src python3 -m bytetrace --data-dir .data ai-status
 ```
 
 </details>
@@ -229,7 +229,7 @@ You can learn structural preferences from an existing Obsidian vault without tra
 Build and save the local style profile:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka \
+PYTHONPATH=src python3 -m bytetrace \
   --data-dir .data \
   profile-vault "/path/to/your/Obsidian/Vault"
 ```
@@ -242,7 +242,7 @@ The style scanner does not copy vault content into the profile.
 Start a session:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data start "Example Room" \
+PYTHONPATH=src python3 -m bytetrace --data-dir .data start "Example Room" \
   --url "https://tryhackme.com/room/example" \
   --difficulty Easy
 ```
@@ -250,7 +250,7 @@ PYTHONPATH=src python3 -m mini_pekka --data-dir .data start "Example Room" \
 Record an event using the returned session ID:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data add SESSION_ID command \
+PYTHONPATH=src python3 -m bytetrace --data-dir .data add SESSION_ID command \
   "nmap -sV 10.10.10.10" \
   --task Enumeration
 ```
@@ -258,7 +258,7 @@ PYTHONPATH=src python3 -m mini_pekka --data-dir .data add SESSION_ID command \
 Render a note:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data generate SESSION_ID \
+PYTHONPATH=src python3 -m bytetrace --data-dir .data generate SESSION_ID \
   --output example-room.md
 ```
 
@@ -266,18 +266,18 @@ PYTHONPATH=src python3 -m mini_pekka --data-dir .data generate SESSION_ID \
 
 ## 🧪 Training dataset and future fine-tuning
 
-Fine-tuning is intentionally not the first step. MINI-PEKKA should first collect high-quality, user-corrected examples that can be evaluated.
+Fine-tuning is intentionally not the first step. ByteTrace should first collect high-quality, user-corrected examples that can be evaluated.
 
 Approve a reviewed session:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data approve-pair SESSION_ID corrected-note.md
+PYTHONPATH=src python3 -m bytetrace --data-dir .data approve-pair SESSION_ID corrected-note.md
 ```
 
 Export only approved examples:
 
 ```bash
-PYTHONPATH=src python3 -m mini_pekka --data-dir .data export-dataset \
+PYTHONPATH=src python3 -m bytetrace --data-dir .data export-dataset \
   .data/approved-training.jsonl
 ```
 
@@ -299,7 +299,7 @@ Additional safeguards:
 - Bearer-token authentication protects local API requests.
 - Cloud inference is optional; **Template** mode remains fully deterministic.
 - AI output is treated as untrusted and validated against a schema and local policy.
-- MINI-PEKKA has no browser, shell, or autonomous tool access.
+- ByteTrace has no browser, shell, or autonomous tool access.
 - Generated notes clearly warn that AI content may be inaccurate.
 
 Never commit or force-add `.data/` or `generated/`. They can contain credentials, captured room evidence, terminal history, and personal notes.
@@ -323,7 +323,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 - Bash terminal pairing
 - Deterministic Obsidian Markdown renderer
 - Cloudflare Workers AI integration
-- Full-draft MINI-PEKKA classification and verification
+- Full-draft ByteTrace classification and verification
 - Approved-dataset export
 
 ### Planned
@@ -348,7 +348,7 @@ Released under the [MIT License](LICENSE).
 
 ## ⚖️ Disclaimer
 
-MINI-PEKKA is an independent community project. It is not affiliated with or endorsed by TryHackMe, Mozilla, Obsidian, Cloudflare, or Supercell. Product names and trademarks belong to their respective owners.
+ByteTrace is an independent community project. It is not affiliated with or endorsed by TryHackMe, Mozilla, Obsidian, or Cloudflare. Product names and trademarks belong to their respective owners.
 
 <div align="center">
 

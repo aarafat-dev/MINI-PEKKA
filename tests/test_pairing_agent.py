@@ -2,8 +2,8 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mini_pekka.agent import AgentClient, _bash_rcfile
-from mini_pekka.pairing import PairingRegistry
+from bytetrace.agent import AgentClient, _bash_rcfile
+from bytetrace.pairing import PairingRegistry
 
 
 class PairingAndAgentTests(unittest.TestCase):
@@ -34,11 +34,11 @@ class PairingAndAgentTests(unittest.TestCase):
             )
         self.assertIn("HISTCONTROL", rcfile)
         self.assertIn("ignorespace", rcfile)
-        self.assertIn("mini-pekka-pause", rcfile)
-        self.assertIn("mini-pekka-resume", rcfile)
-        self.assertIn("mini-pekka-task", rcfile)
-        self.assertIn("mini-pekka-output", rcfile)
-        self.assertIn("MINI_PEKKA_LAST_EVENT_FILE", rcfile)
+        self.assertIn("bytetrace-pause", rcfile)
+        self.assertIn("bytetrace-resume", rcfile)
+        self.assertIn("bytetrace-task", rcfile)
+        self.assertIn("bytetrace-output", rcfile)
+        self.assertIn("BYTETRACE_LAST_EVENT_FILE", rcfile)
         self.assertIn("builtin history 1", rcfile)
         self.assertNotIn("trap DEBUG", rcfile)
 

@@ -63,7 +63,7 @@ function roomTaskHeadings(pageTitle) {
 }
 
 browser.runtime.onMessage.addListener((message) => {
-  if (message?.type !== "MINI_PEKKA_PAGE_CONTEXT") return undefined;
+  if (message?.type !== "BYTETRACE_PAGE_CONTEXT") return undefined;
   const heading = normalizedText(document.querySelector("h1")?.textContent);
   const title = heading || normalizedText(document.title.replace(/\s*[|–-]\s*TryHackMe.*$/i, "")) || "TryHackMe Room";
   return Promise.resolve({

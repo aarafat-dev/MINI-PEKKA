@@ -7,7 +7,7 @@ async function companionRequest(path, options = {}) {
     method: options.method || "GET",
     headers: {
       "Content-Type": "application/json",
-      "X-Mini-Pekka-Token": token
+      "X-ByteTrace-Token": token
     },
     body: options.body ? JSON.stringify(options.body) : undefined
   });
@@ -49,7 +49,7 @@ document.querySelector("#save").addEventListener("click", async () => {
     }
     await browser.storage.local.set({ serverUrl, token });
     const response = await fetch(`${serverUrl}/v1/sessions/active`, {
-      headers: { "X-Mini-Pekka-Token": token }
+      headers: { "X-ByteTrace-Token": token }
     });
     if (!response.ok) throw new Error(`Companion returned HTTP ${response.status}`);
     result.textContent = "Connected successfully.";
@@ -75,7 +75,7 @@ document.querySelector("#save-ai").addEventListener("click", async () => {
       }
     });
     document.querySelector("#cloudflare-token").value = "";
-    result.textContent = `MINI-PEKKA is configured with ${payload.model}.`;
+    result.textContent = `ByteTrace is configured with ${payload.model}.`;
     result.classList.add("success");
   } catch (error) {
     result.textContent = error.message;

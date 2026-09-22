@@ -3,8 +3,8 @@ import stat
 from pathlib import Path
 import unittest
 
-from mini_pekka.models import Event
-from mini_pekka.storage import AppPaths, Repository
+from bytetrace.models import Event
+from bytetrace.storage import AppPaths, Repository
 
 
 class RepositoryTests(unittest.TestCase):

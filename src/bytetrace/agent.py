@@ -29,7 +29,7 @@ class AgentClient:
     def _post(self, path: str, body: dict[str, Any], token: str = "") -> dict[str, Any]:
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         if token:
-            headers["X-Mini-Pekka-Agent"] = token
+            headers["X-ByteTrace-Agent"] = token
         request = Request(
             self.server_url + path,
             data=json.dumps(body).encode("utf-8"),
@@ -101,7 +101,7 @@ def _bash_rcfile(
     history_value = shlex.quote(str(history_file))
     last_event_value = shlex.quote(str(last_event_file))
     prompt_title = room_title.replace("\\", "\\\\").replace("'", "")[:36]
-    return f"""# Generated for one MINI-PEKKA terminal session.
+    return f"""# Generated for one ByteTrace terminal session.
 if [[ -f {bashrc_value} ]]; then
   source {bashrc_value}
 fi
@@ -112,27 +112,27 @@ export HISTFILESIZE=10000
 export HISTSIZE=10000
 builtin history -c
 builtin history -r "$HISTFILE"
-export MINI_PEKKA_CAPTURE=1
-export MINI_PEKKA_TASK=""
-export MINI_PEKKA_LAST_EVENT_FILE={last_event_value}
-__MINI_PEKKA_LAST_HISTORY_ID=0
+export BYTETRACE_CAPTURE=1
+export BYTETRACE_TASK=""
+export BYTETRACE_LAST_EVENT_FILE={last_event_value}
+__BYTETRACE_LAST_HISTORY_ID=0
 
-mini-pekka-pause() {{ export MINI_PEKKA_CAPTURE=0; : > "$MINI_PEKKA_LAST_EVENT_FILE"; printf 'MINI-PEKKA command capture paused.\\n'; }}
-mini-pekka-resume() {{ export MINI_PEKKA_CAPTURE=1; : > "$MINI_PEKKA_LAST_EVENT_FILE"; printf 'MINI-PEKKA command capture resumed.\\n'; }}
-mini-pekka-task() {{ export MINI_PEKKA_TASK="$*"; : > "$MINI_PEKKA_LAST_EVENT_FILE"; printf 'MINI-PEKKA task: %s\\n' "${{MINI_PEKKA_TASK:-unassigned}}"; }}
-mini-pekka-output() {{
+bytetrace-pause() {{ export BYTETRACE_CAPTURE=0; : > "$BYTETRACE_LAST_EVENT_FILE"; printf 'ByteTrace command capture paused.\\n'; }}
+bytetrace-resume() {{ export BYTETRACE_CAPTURE=1; : > "$BYTETRACE_LAST_EVENT_FILE"; printf 'ByteTrace command capture resumed.\\n'; }}
+bytetrace-task() {{ export BYTETRACE_TASK="$*"; : > "$BYTETRACE_LAST_EVENT_FILE"; printf 'ByteTrace task: %s\\n' "${{BYTETRACE_TASK:-unassigned}}"; }}
+bytetrace-output() {{
   if [[ $# -ne 1 || ! -f "$1" ]]; then
-    printf 'Usage: mini-pekka-output FILE (attach FILE to the preceding captured command)\\n' >&2
+    printf 'Usage: bytetrace-output FILE (attach FILE to the preceding captured command)\\n' >&2
     return 2
   fi
-  local __mini_pekka_event_id
-  __mini_pekka_event_id="$(<"$MINI_PEKKA_LAST_EVENT_FILE")"
-  if [[ -z "$__mini_pekka_event_id" ]]; then
+  local __bytetrace_event_id
+  __bytetrace_event_id="$(<"$BYTETRACE_LAST_EVENT_FILE")"
+  if [[ -z "$__bytetrace_event_id" ]]; then
     printf 'No preceding captured command is available for output.\\n' >&2
     return 2
   fi
-  if {python_value} -m mini_pekka.agent output --event-id "$__mini_pekka_event_id" < "$1" 2>>{log_value}; then
-    : > "$MINI_PEKKA_LAST_EVENT_FILE"
+  if {python_value} -m bytetrace.agent output --event-id "$__bytetrace_event_id" < "$1" 2>>{log_value}; then
+    : > "$BYTETRACE_LAST_EVENT_FILE"
     printf 'Selected output attached.\\n'
   else
     printf 'Could not attach selected output; see {log_value}.\\n' >&2
@@ -140,35 +140,35 @@ mini-pekka-output() {{
   fi
 }}
 
-__mini_pekka_capture_command() {{
-  local __mini_pekka_status=$?
-  local __mini_pekka_history_id="${{HISTCMD:-0}}"
-  if [[ "$MINI_PEKKA_CAPTURE" != "1" || "$__mini_pekka_history_id" == "$__MINI_PEKKA_LAST_HISTORY_ID" ]]; then
-    return "$__mini_pekka_status"
+__bytetrace_capture_command() {{
+  local __bytetrace_status=$?
+  local __bytetrace_history_id="${{HISTCMD:-0}}"
+  if [[ "$BYTETRACE_CAPTURE" != "1" || "$__bytetrace_history_id" == "$__BYTETRACE_LAST_HISTORY_ID" ]]; then
+    return "$__bytetrace_status"
   fi
-  __MINI_PEKKA_LAST_HISTORY_ID="$__mini_pekka_history_id"
-  local __mini_pekka_command
-  local __mini_pekka_history_line
-  __mini_pekka_history_line="$(HISTTIMEFORMAT= builtin history 1 2>/dev/null)" || return "$__mini_pekka_status"
-  if [[ "$__mini_pekka_history_line" =~ ^[[:space:]]*[0-9]+[[:space:]]+(.*)$ ]]; then
-    __mini_pekka_command="${{BASH_REMATCH[1]}}"
+  __BYTETRACE_LAST_HISTORY_ID="$__bytetrace_history_id"
+  local __bytetrace_command
+  local __bytetrace_history_line
+  __bytetrace_history_line="$(HISTTIMEFORMAT= builtin history 1 2>/dev/null)" || return "$__bytetrace_status"
+  if [[ "$__bytetrace_history_line" =~ ^[[:space:]]*[0-9]+[[:space:]]+(.*)$ ]]; then
+    __bytetrace_command="${{BASH_REMATCH[1]}}"
   else
-    return "$__mini_pekka_status"
+    return "$__bytetrace_status"
   fi
-  if [[ -z "$__mini_pekka_command" || "$__mini_pekka_command" == mini-pekka-* ]]; then
-    return "$__mini_pekka_status"
+  if [[ -z "$__bytetrace_command" || "$__bytetrace_command" == bytetrace-* ]]; then
+    return "$__bytetrace_status"
   fi
-  printf '%s' "$__mini_pekka_command" | {python_value} -m mini_pekka.agent record \
-    --cwd "$PWD" --exit-code "$__mini_pekka_status" --task "${{MINI_PEKKA_TASK:-}}" 2>>{log_value}
-  return "$__mini_pekka_status"
+  printf '%s' "$__bytetrace_command" | {python_value} -m bytetrace.agent record \
+    --cwd "$PWD" --exit-code "$__bytetrace_status" --task "${{BYTETRACE_TASK:-}}" 2>>{log_value}
+  return "$__bytetrace_status"
 }}
 
 if declare -p PROMPT_COMMAND 2>/dev/null | command grep -q 'declare -a'; then
-  PROMPT_COMMAND=(__mini_pekka_capture_command "${{PROMPT_COMMAND[@]}}")
+  PROMPT_COMMAND=(__bytetrace_capture_command "${{PROMPT_COMMAND[@]}}")
 else
-  PROMPT_COMMAND="__mini_pekka_capture_command${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}"
+  PROMPT_COMMAND="__bytetrace_capture_command${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}"
 fi
-PS1='[MINI-PEKKA:{prompt_title}] '"${{PS1:-\\u@\\h:\\w\\$ }}"
+PS1='[ByteTrace:{prompt_title}] '"${{PS1:-\\u@\\h:\\w\\$ }}"
 """
 
 
@@ -220,12 +220,12 @@ def run_terminal(code: str, server_url: str, data_dir: Path, shell: str = "/bin/
     package_root = str(Path(__file__).resolve().parents[1])
     existing_pythonpath = environment.get("PYTHONPATH", "")
     environment["PYTHONPATH"] = package_root + (os.pathsep + existing_pythonpath if existing_pythonpath else "")
-    environment["MINI_PEKKA_AGENT_TOKEN"] = token
-    environment["MINI_PEKKA_SERVER_URL"] = server_url
+    environment["BYTETRACE_AGENT_TOKEN"] = token
+    environment["BYTETRACE_SERVER_URL"] = server_url
 
     print(f"Connected terminal to: {room_title}")
     print("Commands entered in this Bash session will be recorded after you press Enter.")
-    print("Use mini-pekka-task NAME, mini-pekka-output FILE, mini-pekka-pause, mini-pekka-resume, or prefix a private command with one space.")
+    print("Use bytetrace-task NAME, bytetrace-output FILE, bytetrace-pause, bytetrace-resume, or prefix a private command with one space.")
     print("Run exit when you are done. Password prompts and keystrokes are not recorded.\n")
 
     with tempfile.NamedTemporaryFile(
@@ -247,7 +247,7 @@ def run_terminal(code: str, server_url: str, data_dir: Path, shell: str = "/bin/
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="python -m mini_pekka.agent")
+    parser = argparse.ArgumentParser(prog="python -m bytetrace.agent")
     subcommands = parser.add_subparsers(dest="command_name", required=True)
     record = subcommands.add_parser("record")
     record.add_argument("--cwd", required=True)
@@ -261,15 +261,15 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command_name == "record":
-        last_event_path_value = os.environ.get("MINI_PEKKA_LAST_EVENT_FILE", "")
+        last_event_path_value = os.environ.get("BYTETRACE_LAST_EVENT_FILE", "")
         last_event_path = Path(last_event_path_value) if last_event_path_value else None
         if last_event_path:
             last_event_path.write_text("", encoding="utf-8")
         command = sys.stdin.read()
         if not command.strip():
             return 0
-        token = os.environ.get("MINI_PEKKA_AGENT_TOKEN", "")
-        server_url = os.environ.get("MINI_PEKKA_SERVER_URL", "http://127.0.0.1:8765")
+        token = os.environ.get("BYTETRACE_AGENT_TOKEN", "")
+        server_url = os.environ.get("BYTETRACE_SERVER_URL", "http://127.0.0.1:8765")
         if not token:
             print("terminal agent token is missing", file=sys.stderr)
             return 1
@@ -297,8 +297,8 @@ def main(argv: list[str] | None = None) -> int:
         if not output_text.strip():
             print("selected terminal output cannot be empty", file=sys.stderr)
             return 1
-        token = os.environ.get("MINI_PEKKA_AGENT_TOKEN", "")
-        server_url = os.environ.get("MINI_PEKKA_SERVER_URL", "http://127.0.0.1:8765")
+        token = os.environ.get("BYTETRACE_AGENT_TOKEN", "")
+        server_url = os.environ.get("BYTETRACE_SERVER_URL", "http://127.0.0.1:8765")
         if not token:
             print("terminal agent token is missing", file=sys.stderr)
             return 1

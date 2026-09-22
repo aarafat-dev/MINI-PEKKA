@@ -1,8 +1,8 @@
-# MINI-PEKKA training strategy
+# ByteTrace training strategy
 
 ## What we are training
 
-MINI-PEKKA will be an adapter or fine-tuned checkpoint based on an existing open-weight instruct model. Its narrow task is to transform structured, sanitized learning-session evidence into grounded Obsidian Markdown. Fine-tuning teaches behavior and style; it is not a substitute for evidence capture and does not let the model recover missing steps.
+ByteTrace will be an adapter or fine-tuned checkpoint based on an existing open-weight instruct model. Its narrow task is to transform structured, sanitized learning-session evidence into grounded Obsidian Markdown. Fine-tuning teaches behavior and style; it is not a substitute for evidence capture and does not let the model recover missing steps.
 
 Training a foundation model from scratch is out of scope. It would require far more data, compute, evaluation, and safety work than this product needs.
 
@@ -56,7 +56,7 @@ Training artifacts should include:
 
 ### 5. Hosted inference
 
-Cloudflare Workers AI currently accepts compatible LoRA adapters in an open beta that is free during the beta period. If that remains suitable, upload the reviewed MINI-PEKKA adapter and replace the configured base-model ID. Otherwise, use another authenticated HTTPS OpenAI-compatible host. The model server receives placeholders, not the local reversible mapping, and has no tools or vault access.
+Cloudflare Workers AI currently accepts compatible LoRA adapters in an open beta that is free during the beta period. If that remains suitable, upload the reviewed ByteTrace adapter and replace the configured base-model ID. Otherwise, use another authenticated HTTPS OpenAI-compatible host. The model server receives placeholders, not the local reversible mapping, and has no tools or vault access.
 
 Provider references:
 

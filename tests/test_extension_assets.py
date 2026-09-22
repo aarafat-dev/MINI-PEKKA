@@ -11,10 +11,10 @@ class ExtensionAssetTests(unittest.TestCase):
     def test_firefox_manifest_and_popup_visibility_rule(self) -> None:
         manifest = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_version"], 3)
-        self.assertEqual(manifest["name"], "MINI-PEKKA")
-        self.assertEqual(manifest["version"], "0.6.1")
-        self.assertEqual(manifest["action"]["default_title"], "MINI-PEKKA")
-        self.assertEqual(manifest["browser_specific_settings"]["gecko"]["id"], "mini-pekka@local")
+        self.assertEqual(manifest["name"], "ByteTrace")
+        self.assertEqual(manifest["version"], "0.7.0")
+        self.assertEqual(manifest["action"]["default_title"], "ByteTrace")
+        self.assertEqual(manifest["browser_specific_settings"]["gecko"]["id"], "bytetrace@local")
         for size, relative_path in manifest["icons"].items():
             icon = (ROOT / "extension" / relative_path).read_bytes()
             self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
@@ -33,7 +33,7 @@ class ExtensionAssetTests(unittest.TestCase):
         self.assertIn('api("/v1/sessions")', popup)
         self.assertIn("#new-session", popup)
         self.assertIn("/v1/pairings", popup)
-        self.assertIn("./mini-pekka-terminal", popup)
+        self.assertIn("./bytetrace-terminal", popup)
         self.assertIn("task_headings", popup)
         self.assertIn('method: "DELETE"', popup)
         self.assertIn('method: "PATCH"', popup)

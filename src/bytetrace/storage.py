@@ -18,8 +18,8 @@ class AppPaths:
 
     @classmethod
     def default(cls) -> "AppPaths":
-        configured = os.environ.get("MINI_PEKKA_DATA_DIR")
-        root = Path(configured).expanduser() if configured else Path.home() / ".local" / "share" / "mini-pekka"
+        configured = os.environ.get("BYTETRACE_DATA_DIR")
+        root = Path(configured).expanduser() if configured else Path.home() / ".local" / "share" / "bytetrace"
         return cls(root=root)
 
     @property

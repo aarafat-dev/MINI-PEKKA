@@ -2,10 +2,10 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mini_pekka.models import Event, Session
-from mini_pekka.headings import normalize_room_heading, room_task_headings
-from mini_pekka.render import render_markdown
-from mini_pekka.style import build_style_profile, style_prompt
+from bytetrace.models import Event, Session
+from bytetrace.headings import normalize_room_heading, room_task_headings
+from bytetrace.render import render_markdown
+from bytetrace.style import build_style_profile, style_prompt
 
 
 class RenderAndStyleTests(unittest.TestCase):

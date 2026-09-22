@@ -5,10 +5,10 @@ const DEFAULTS = {
 
 browser.action.setIcon({
   path: {
-    16: "icons/mini-pekka-v2-16.png",
-    32: "icons/mini-pekka-v2-32.png"
+    16: "icons/bytetrace-16.png",
+    32: "icons/bytetrace-32.png"
   }
-}).catch((error) => console.error("MINI-PEKKA could not refresh its toolbar icon:", error));
+}).catch((error) => console.error("ByteTrace could not refresh its toolbar icon:", error));
 
 async function settings() {
   return { ...DEFAULTS, ...(await browser.storage.local.get(DEFAULTS)) };
@@ -21,7 +21,7 @@ async function api(path, options = {}) {
     method: options.method || "GET",
     headers: {
       "Content-Type": "application/json",
-      "X-Mini-Pekka-Token": config.token
+      "X-ByteTrace-Token": config.token
     },
     body: options.body ? JSON.stringify(options.body) : undefined
   });
@@ -33,15 +33,15 @@ async function api(path, options = {}) {
 browser.runtime.onInstalled.addListener(async () => {
   await browser.contextMenus.removeAll();
   browser.contextMenus.create({
-    id: "mini-pekka-save-selection",
-    title: "Save selection to MINI-PEKKA",
+    id: "bytetrace-save-selection",
+    title: "Save selection to ByteTrace",
     contexts: ["selection"],
     documentUrlPatterns: ["https://tryhackme.com/*", "https://*.tryhackme.com/*"]
   });
 });
 
 browser.contextMenus.onClicked.addListener(async (info) => {
-  if (info.menuItemId !== "mini-pekka-save-selection" || !info.selectionText?.trim()) return;
+  if (info.menuItemId !== "bytetrace-save-selection" || !info.selectionText?.trim()) return;
   try {
     const { session } = await api("/v1/sessions/active");
     if (!session) throw new Error("Start a room session first.");
@@ -55,6 +55,6 @@ browser.contextMenus.onClicked.addListener(async (info) => {
   } catch (error) {
     await browser.action.setBadgeBackgroundColor({ color: "#b3261e" });
     await browser.action.setBadgeText({ text: "!" });
-    console.error("MINI-PEKKA:", error);
+    console.error("ByteTrace:", error);
   }
 });

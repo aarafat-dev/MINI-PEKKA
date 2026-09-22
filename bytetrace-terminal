@@ -3,4 +3,4 @@ set -euo pipefail
 
 project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONPATH="${project_dir}/src${PYTHONPATH:+:${PYTHONPATH}}"
-exec python3 -m mini_pekka --data-dir "${project_dir}/.data" terminal "$@"
+exec python3 -m bytetrace --data-dir "${project_dir}/.data" terminal "$@"

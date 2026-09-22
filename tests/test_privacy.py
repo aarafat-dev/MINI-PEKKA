@@ -1,7 +1,7 @@
 import unittest
 
-from mini_pekka.models import Event, Session
-from mini_pekka.privacy import sanitize_session, sanitize_text
+from bytetrace.models import Event, Session
+from bytetrace.privacy import sanitize_session, sanitize_text
 
 
 class PrivacyTests(unittest.TestCase):
